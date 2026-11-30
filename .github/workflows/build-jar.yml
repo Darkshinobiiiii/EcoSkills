@@ -28,15 +28,15 @@ jobs:
           sed -i 's/repo\.codemc\.org/repo.codemc.io/g' build.gradle.kts
           grep -n "codemc" build.gradle.kts
 
-      - name: Build
-        run: ./gradlew build --no-daemon --no-parallel --full-stacktrace -Dorg.gradle.jvmargs=-Xmx3g
+      - name: Build (also run libreforgeJar, the official shaded jar task)
+        run: ./gradlew build libreforgeJar --no-daemon --no-parallel --full-stacktrace -Dorg.gradle.jvmargs=-Xmx3g
 
-      - name: List jars
-        run: ls -la build/libs
+      - name: List every jar in the root build folder
+        run: find build -name '*.jar' -type f -exec ls -la {} +
 
       - name: Upload jars
         uses: actions/upload-artifact@v4
         with:
-          name: EcoSkills-2026.48-jars
-          path: build/libs/*.jar
+          name: EcoSkills-2026.48-all-jars
+          path: build/**/*.jar
           if-no-files-found: error
